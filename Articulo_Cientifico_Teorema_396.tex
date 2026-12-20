@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Teorema \#396 de MILO: No Anulaci\'on de Coordenadas Gaussianas en el Bloque $85 \le m \le 169$ de $\mathbb{Z}[i]/(5101)$\\[0.35em]
+\large Teorema \#396 del \'Indice Maestro de MILO (\texttt{uv5101\_1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del sistema de investigaci\'on MILO sobre el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), presentamos el an\'alisis algebraico completo y la verificaci\'on formal en Lean 4.36.0 + Mathlib del Teorema \#396 del \'Indice Maestro (\path{uv5101_1}), perteneciente al Bloque 4 del C\'odigo \#3 en el Nivel 3 (\path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}, l\'inea 53). Sobre el primo $5101 = 50^2 + 51^2$, demostramos que el generador gaussiano $h_{17,5101} = (3160, 2735)$ conserva norma unitaria $1$ en todas sus potencias y tiene per\'iodo exacto $425 = 5 \times 85$, certificamos que ninguna de las $85$ potencias del segundo quinto ($85 \le m \le 169$) anula su parte real ni su parte imaginaria en $\mathbb{Z}/5101\mathbb{Z}$, y acoplamos este hecho con la reducci\'on exacta sobre el cuerpo $\mathbb{F}_{5101}$ y las $5$ clases alcanzables de $h_{661,5101} = (681, 995)$ para cerrar incondicionalmente las $425$ parejas $(k, m)$ asociadas al bloque. Todos los resultados compilan en serie con \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \'unicamente axiomas est\'andar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico $3\times 3$ de cuadrados, Nivel 3 ($N_3$), C\'odigo \#3, enteros gaussianos m\'odulo $5101$, norma unitaria, cierre ampliado, verificaci\'on formal, Lean 4.36.0, MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El proyecto MILO aborda el problema del cuadrado m\'agico $3\times 3$ formado por nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos dos a dos, primitivos y con las ocho sumas m\'agicas iguales a $3E$. Dentro de la estratificaci\'on por el n\'umero de factores primos impares distintos $\omega(E)$ del centro $E$, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados, mientras que en el Nivel 3 ($N_3$, $\omega(E) = 3$) el Bloque 4 del C\'odigo \#3 certifica el cierre ampliado de $945\,421$ parejas $(d, m)$ en la progresi\'on $d = 4080t + 2$, distribuidas en $2\,125$ parejas m\'odulo $5101$ y $943\,296$ parejas m\'odulo $110\,977$.
+
+La componente m\'odulo $5101$ involucra las $5$ clases alcanzables $d = 255k + 2$ ($k \in \{0, 1, 2, 3, 4\}$) del generador $h_{661,5101} = (681, 995)$ acopladas con el per\'iodo completo de longitud $425$ del generador $h_{17,5101} = (3160, 2735)$ en el anillo gaussiano modular $\mathrm{GZ}(5101) = \mathbb{Z}/5101\mathbb{Z} \times \mathbb{Z}/5101\mathbb{Z}$. Para certificar la no anulaci\'on de coordenadas a lo largo de los $425$ exponentes sin sobrecargar el n\'ucleo de Lean 4, el per\'iodo se particiona en cinco bloques consecutivos de longitud $85$ (\texttt{uv5101\_0} a \texttt{uv5101\_4}); el \textbf{Teorema \#396} (\path{uv5101_1}) corresponde exactamente al segundo bloque ($85 \le m \le 169$).
+
+\paragraph{Enunciado formal del Teorema \#396 y extensi\'on estructural.}
+Sea $\mathrm{gp}(z, e)$ la exponenciaci\'on binaria gaussiana en $\mathrm{GZ}(5101)$ y sea $\mathrm{checkUV5101}(m)$ la proposici\'on
+\[
+  \bigl(Z_1 = 0 \lor Z_2 = 0\bigr) \implies m = 0, \qquad Z = \mathrm{gp}(h_{17,5101}, m).
+\]
+El extracto puro \path{uv5101_1} establece:
+\[
+  \forall r \in \mathrm{Fin}\,85, \qquad \mathrm{checkUV5101}(85 + r).
+\]
+En el m\'odulo verificado \path{Teorema396UV5101Bloque1Verificado.lean} extendemos este certificado con cuatro motores estructurales: (1) primalidad de $5101 = 50^2 + 51^2$, invariancia multiplicativa de la norma unitaria $1$ y per\'iodo $425$; (2) puente expl\'icito a $Z_1 \ne 0 \land Z_2 \ne 0$ para todo $85 \le m < 170$; (3) reducci\'on exacta sobre el cuerpo $\mathbb{F}_{5101}$ de las ecuaciones $D = D'$ y $D + D' = 0$; y (4) cierre incondicional de las $5 \times 85 = 425$ parejas $(k, m)$ del bloque.
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+Este resultado cierra incondicionalmente el segundo quinto ($85 \le m \le 169$) de la componente m\'odulo $5101$ del cierre ampliado del C\'odigo \#3 y sus $425$ parejas $(k, m)$ asociadas. No cierra por s\'i solo los cuatro bloques restantes de $\mathbb{Z}/5101\mathbb{Z}$, ni el cierre global de $N_3$, ni el problema general $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Norma gaussiana unitaria y per\'iodo $425$ en $\mathbb{Z}[i]/(5101)$}
+
+En $\mathrm{GZ}(s) = \mathbb{Z}/s\mathbb{Z} \times \mathbb{Z}/s\mathbb{Z}$, el producto gaussiano se define por
+\[
+  \mathrm{gm}\bigl((a, b), (c, d)\bigr) = (ac - bd,\; ad + bc)
+\]
+y la norma gaussiana modular por $\mathrm{gnorm}(a, b) = a^2 + b^2 \in \mathbb{Z}/s\mathbb{Z}$.
+
+\paragraph{Proposici\'on 1 (Motor 1 — Invariancia de norma y orden $425$).}
+\begin{enumerate}
+  \item $5101$ es primo y admite la descomposici\'on $5101 = 50^2 + 51^2$.
+  \item La norma es multiplicativa bajo el producto gaussiano: para cualesquiera $z, w \in \mathrm{GZ}(s)$,
+  \[
+    \mathrm{gnorm}(\mathrm{gm}(z, w)) = \mathrm{gnorm}(z)\,\mathrm{gnorm}(w).
+  \]
+  \item Los generadores $h_{17,5101} = (3160, 2735)$ y $h_{661,5101} = (681, 995)$ satisfacen $\mathrm{gnorm}(h_{17,5101}) = \mathrm{gnorm}(h_{661,5101}) = 1$ en $\mathbb{Z}/5101\mathbb{Z}$.
+  \item Por inducci\'on sobre la profundidad de la exponenciaci\'on binaria \path{gpBinAux}, toda potencia $Z = \mathrm{gp}(h_{17,5101}, m)$ ($m \in \mathbb{N}$) conserva norma unitaria $\mathrm{gnorm}(Z) = 1$.
+  \item El generador $h_{17,5101}$ satisface $\mathrm{gp}(h_{17,5101}, 425) = (1, 0)$ (con orden multiplicativo exacto $425$, verificado en SymPy).
+\end{enumerate}
+
+Geom\'etricamente, la \'orbita de $h_{17,5101}$ recorre un subgrupo c\'iclico de orden $425$ contenido en la circunferencia unitaria $u^2 + v^2 = 1$ sobre $\mathbb{F}_{5101}$. Como $425 = 5 \times 85$, los cinco bloques de longitud $85$ cubren exactamente la \'orbita completa sin solapamientos.
+
+\section{Reducci\'on algebraica en $\mathbb{F}_{5101}$ y cierre de las $425$ parejas}
+
+Dado un par de vectores $Z = (u, v) = \mathrm{gp}(h_{17,5101}, m)$ y $UV = (U, V) = \mathrm{gp}(h_{661,5101}, d)$ en $\mathrm{GZ}(5101)$, el criterio de cierre del C\'odigo \#3 analiza las combinaciones lineales
+\[
+  D = vU + uV, \qquad D' = vU - uV.
+\]
+
+\paragraph{Proposici\'on 2 (Motor 3 — Reducci\'on exacta sobre $\mathbb{F}_{5101}$).}
+Si $U \ne 0$ y $V \ne 0$ en el cuerpo $\mathbb{F}_{5101}$, entonces
+\[
+  (D = D' \lor D + D' = 0) \iff (u = 0 \lor v = 0).
+\]
+En efecto, $D - D' = 2uV$ y $D + D' = 2vU$. Puesto que $5101$ es primo impar, $\mathbb{F}_{5101}$ es un dominio de integridad y $2 \ne 0$ en $\mathbb{F}_{5101}$; luego $2uV = 0 \iff u = 0$ (pues $V \ne 0$) y $2vU = 0 \iff v = 0$ (pues $U \ne 0$).
+
+\paragraph{Corolario 3 (Motores 2 y 4 — Cierre de las $425$ parejas del bloque).}
+De \path{uv5101_1} y de la desigualdad $m \ge 85 > 0$ se deduce inmediatamente que $u \ne 0$ y $v \ne 0$ para todo $85 \le m < 170$ (Motor 2). Por otro lado, las cinco clases alcanzables $d = 255k + 2$ ($k \in \mathrm{Fin}\,5$) de $h_{661,5101}$ tienen ambas coordenadas no nulas en $\mathbb{F}_{5101}$:
+
+\begin{center}
+{\small
+\begin{tabular}{|r|r|r|r|l|}
+\hline
+$k$ & $d = 255k + 2$ & $U \bmod 5101$ & $V \bmod 5101$ & Estado en $\mathbb{F}_{5101}$ \\
+\hline
+0 & 2 & 4240 & 3425 & $U \ne 0,\; V \ne 0$ \\
+1 & 257 & 3238 & 4307 & $U \ne 0,\; V \ne 0$ \\
+2 & 512 & 3300 & 1853 & $U \ne 0,\; V \ne 0$ \\
+3 & 767 & 2348 & 4923 & $U \ne 0,\; V \ne 0$ \\
+4 & 1022 & 2177 & 795 & $U \ne 0,\; V \ne 0$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Aplicando la Proposici\'on 2 a cada una de las $5 \times 85 = 425$ parejas $(k, m)$ con $k \in \mathrm{Fin}\,5$ y $85 \le m < 170$, queda demostrado que $D \ne D'$ y $D + D' \ne 0$ en todas ellas.
+
+\section{Auditor\'ia en SymPy y verificaci\'on formal en Lean 4.36.0}
+
+El script independiente \path{PRUEBAS/verificar_teorema_396_sympy.py} verific\'o simb\'olica y aritm\'eticamente la primalidad de $5101 = 50^2 + 51^2$, la norma unitaria $1$ en los $85$ exponentes $85 \le m \le 169$ (por ejemplo, $m = 85 \mapsto (1712, 476)$, $m = 127 \mapsto (1266, 2915)$, $m = 169 \mapsto (4340, 2306)$), el orden exacto $425$ de $h_{17,5101}$ y el cierre directo de las $425$ parejas $(k, m)$ (\texttt{TEOREMA\_396\_SYMPY\_OK}).
+
+En Lean 4.36.0 + Mathlib, la compilaci\'on en serie (\path{LEAN_NUM_THREADS=1}, \texttt{lake env lean -j 1}) de los m\'odulos \path{Teorema396UV5101Bloque1.lean} y \path{Teorema396UV5101Bloque1Verificado.lean} finaliz\'o con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{center}
+{\small
+\begin{tabular}{|p{4.0cm}|p{3.6cm}|p{3.1cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{uv5101_1} & Extracto puro del Teorema \#396 ($85 \le m < 170$) & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{norma_unitaria_y_orden_425_h17_5101} & Motor 1: primalidad de $5101$, norma $1$ y per\'iodo $425$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{no_anulacion_coordenadas_bloque_85_169} & Motor 2: $Z_1 \ne 0 \land Z_2 \ne 0$ para todo $85 \le m < 170$ & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{reduccion_algebraica_D_Dp_5101} & Motor 3: equivalencia de $D = D' \lor D + D' = 0$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{cierre_425_parejas_bloque_uv5101_1} & Motor 4: cierre de las $5 \times 85 = 425$ parejas $(k, m)$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_396_maestro} & Integraci\'on completa del Teorema \#396 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{milo_cod3_b4}
+G. A. Rojas Avil\'es, \emph{C\'odigo \#3, Bloque Modular 4: Cierre ampliado de $945\,421$ parejas (\texttt{uv5101\_1})}, m\'odulo interno \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}, l\'inea 53, Proyecto MILO, Honda, Tolima, Colombia.
+
+\bibitem{milo_indice396}
+G. A. Rojas Avil\'es, \emph{\'Indice Maestro de Teoremas de MILO}, entrada \#396 (Secci\'on C\'odigo \#3), \path{INDICE_TEOREMAS_MILO.md} y \path{PRUEBAS/indice_teoremas_milo.json}, Proyecto MILO.
+
+\bibitem{milo_demo396}
+G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#396 de MILO: No Anulaci\'on de Coordenadas Gaussianas en el Bloque $85 \le m \le 169$ de $\mathbb{Z}[i]/(5101)$}, documento adjunto \path{Demostracion_Completa_Teorema_396.pdf}, Proyecto MILO, 19 de diciembre de 2026.
+
+\bibitem{milo_sympy396}
+G. A. Rojas Avil\'es, \emph{Verificaci\'on simb\'olica y aritm\'etica exacta del Teorema \#396}, script interno \path{PRUEBAS/verificar_teorema_396_sympy.py}, Proyecto MILO, 19 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

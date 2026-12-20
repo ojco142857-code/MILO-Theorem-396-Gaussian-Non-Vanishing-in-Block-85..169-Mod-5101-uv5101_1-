@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Demostraci\'on Completa del Teorema \#396 de MILO:\\
+No Anulaci\'on Gaussiana en el Bloque $85 \le m \le 169$ de $\mathbb{Z}[i]/(5101)$ y Cierre de las $425$ Parejas\\[0.35em]
+\large Teorema \#396 del \'Indice Maestro de MILO (\texttt{uv5101\_1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on paso a paso, autocontenida y verificada formalmente del \textbf{Teorema \#396 del \'Indice Maestro de MILO} (\path{uv5101_1}), perteneciente al Bloque 4 del C\'odigo \#3 en el Nivel 3 (\path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}, l\'inea 53), dentro del proyecto MILO sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, entradas distintas y primitividad).
+
+\paragraph{Enunciado completo del Teorema \#396 y de su cierre de bloque.}
+En el anillo gaussiano modular $\mathrm{GZ}(5101) = \mathbb{Z}/5101\mathbb{Z} \times \mathbb{Z}/5101\mathbb{Z}$ con multiplicaci\'on $\mathrm{gm}((a, b), (c, d)) = (ac - bd, ad + bc)$ y exponenciaci\'on binaria $\mathrm{gp}(z, e) = \mathrm{gpBinAux}(16, z, e, (1, 0))$, consid\'erense los elementos
+\[
+  h_{17,5101} = (3160, 2735), \qquad h_{661,5101} = (681, 995) \in \mathrm{GZ}(5101).
+\]
+El Teorema \#396 y sus motores demuestran:
+\begin{enumerate}
+  \item \textbf{Extracto puro (\path{uv5101_1}):} para todo $r \in \mathrm{Fin}\,85$, si $Z = \mathrm{gp}(h_{17,5101}, 85 + r)$ satisface $Z_1 = 0 \lor Z_2 = 0$, entonces $85 + r = 0$.
+  \item \textbf{No anulaci\'on expl\'icita:} para todo $m \in \mathbb{N}$ con $85 \le m < 170$, se cumple $Z_1 \ne 0 \land Z_2 \ne 0$.
+  \item \textbf{Cierre de las $425$ parejas $(k, m)$:} para todo $k \in \mathrm{Fin}\,5$ y todo $m \in \mathbb{N}$ con $85 \le m < 170$, poniendo $UV = \mathrm{gp}(h_{661,5101}, 255k + 2)$, $Z = \mathrm{gp}(h_{17,5101}, m)$, $D = Z_2 U + Z_1 V$ y $D' = Z_2 U - Z_1 V$, se cumple
+  \[
+    D \ne D' \qquad \land \qquad D + D' \ne 0 \quad \text{en } \mathbb{Z}/5101\mathbb{Z}.
+  \]
+\end{enumerate}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica de manera incondicional el Teorema \#396, la estructura de norma unitaria y per\'iodo $425$ de $h_{17,5101}$ en $\mathrm{GZ}(5101)$, la reducci\'on exacta sobre $\mathbb{F}_{5101}$ y el cierre de las $425$ parejas $(k, m)$ con $85 \le m < 170$. No cierra por s\'i sola los dem\'as bloques de $N_3$ ni resuelve el problema $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Primalidad de $5101$, norma multiplicativa y per\'iodo $425$ (Motor 1)}
+
+\paragraph{Paso 1.1 (Aritm\'etica del m\'odulo $5101$).}
+El entero $5101$ es primo (certificado formalmente por \texttt{norm\_num} en Lean 4 y por \texttt{sp.isprime(5101)} en SymPy) y satisface la descomposici\'on como suma de dos cuadrados
+\[
+  50^2 + 51^2 = 2500 + 2601 = 5101.
+\]
+En particular, $5101 \equiv 1 \pmod 4$, de modo que $\mathbb{Z}/5101\mathbb{Z}$ es un cuerpo finito de caracter\'istica impar ($2 \ne 0$ en $\mathbb{F}_{5101}$).
+
+\paragraph{Paso 1.2 (Multiplicatividad de la norma gaussiana).}
+Definimos $\mathrm{gnorm}(z) = z_1^2 + z_2^2 \in \mathbb{Z}/s\mathbb{Z}$. Para cualesquiera $z = (a, b)$ y $w = (c, d)$ en $\mathrm{GZ}(s)$:
+\begin{align*}
+  \mathrm{gnorm}(\mathrm{gm}(z, w))
+  &= (ac - bd)^2 + (ad + bc)^2\\
+  &= (a^2 c^2 - 2abcd + b^2 d^2) + (a^2 d^2 + 2abcd + b^2 c^2)\\
+  &= a^2(c^2 + d^2) + b^2(c^2 + d^2)\\
+  &= (a^2 + b^2)(c^2 + d^2) = \mathrm{gnorm}(z)\,\mathrm{gnorm}(w).
+\end{align*}
+
+\paragraph{Paso 1.3 (Norma unitaria de los generadores e invariancia bajo exponenciaci\'on binaria).}
+Evaluando directamente en aritm\'etica exacta:
+\begin{align*}
+  3160^2 + 2735^2 &= 9\,985\,600 + 7\,480\,225 = 17\,465\,825\\
+  &= 3424 \cdot 5101 + 1 \equiv 1 \pmod{5101},\\
+  681^2 + 995^2 &= 463\,761 + 990\,025 = 1\,453\,786\\
+  &= 285 \cdot 5101 + 1 \equiv 1 \pmod{5101}.
+\end{align*}
+As\'i, $\mathrm{gnorm}(h_{17,5101}) = 1$, $\mathrm{gnorm}(h_{661,5101}) = 1$ y trivialmente $\mathrm{gnorm}(1, 0) = 1^2 + 0^2 = 1$.
+
+Demostramos por inducci\'on sobre el contador $\mathrm{fuel} \in \mathbb{N}$ que si $\mathrm{gnorm}(b) = 1$ y $\mathrm{gnorm}(\mathrm{acc}) = 1$, entonces $\mathrm{gnorm}(\mathrm{gpBinAux}(\mathrm{fuel}, b, e, \mathrm{acc})) = 1$:
+\begin{itemize}
+  \item \emph{Caso base ($\mathrm{fuel} = 0$):} devuelve $\mathrm{acc}$, cuya norma es $1$ por hip\'otesis.
+  \item \emph{Paso inductivo ($\mathrm{fuel} + 1$):} si $e = 0$, devuelve $\mathrm{acc}$ (norma $1$). Si $e \ne 0$, la base actualizada $b' = \mathrm{gm}(b, b)$ tiene norma $\mathrm{gnorm}(b)\,\mathrm{gnorm}(b) = 1 \cdot 1 = 1$, y el acumulador actualizado es o bien $\mathrm{acc}$ (si $e$ es par, norma $1$) o bien $\mathrm{gm}(\mathrm{acc}, b)$ (si $e$ es impar, norma $1 \cdot 1 = 1$). La hip\'otesis inductiva en $\mathrm{fuel}$ concluye el paso.
+\end{itemize}
+Aplicando este lema con $\mathrm{fuel} = 16$, $b = h_{17,5101}$ y $\mathrm{acc} = (1, 0)$, resulta $\mathrm{gnorm}(\mathrm{gp}(h_{17,5101}, m)) = 1$ para todo $m \in \mathbb{N}$. Adem\'as, la evaluaci\'on exacta en el n\'ucleo de Lean 4 certifica $\mathrm{gp}(h_{17,5101}, 425) = (1, 0)$.
+
+\section{Paso 2: Certificaci\'on de \texttt{uv5101\_1} y puente a $85 \le m < 170$ (Motor 2)}
+
+El Teorema \#396 (\path{uv5101_1}) eval\'ua exactamente en $\mathrm{GZ}(5101)$ las $85$ potencias $Z = \mathrm{gp}(h_{17,5101}, 85 + r)$ para $r \in \{0, 1, \dots, 84\}$, comprobando mediante el procedimiento de decisi\'on del n\'ucleo de Lean 4 (\texttt{decide}, sin \texttt{native\_decide}) que en cada caso se cumple $\mathrm{checkUV5101}(85 + r)$.
+
+Para traducir \path{uv5101_1} a un enunciado de no anulaci\'on sobre cualquier entero $m \in \mathbb{N}$ con $85 \le m < 170$:
+\begin{enumerate}
+  \item Definimos $r = m - 85$. Como $85 \le m < 170$, se cumple $r < 85$ (luego $\langle r, \cdot \rangle \in \mathrm{Fin}\,85$) y $85 + r = m$.
+  \item Aplicando \path{uv5101_1} a $\langle m - 85, \cdot \rangle$ y reescribiendo $85 + (m - 85) = m$, obtenemos
+  \[
+    \bigl(\mathrm{gp}(h_{17,5101}, m)_1 = 0 \lor \mathrm{gp}(h_{17,5101}, m)_2 = 0\bigr) \implies m = 0.
+  \]
+  \item Si fuese $\mathrm{gp}(h_{17,5101}, m)_1 = 0$, la implicaci\'on anterior forzar\'ia $m = 0$, en contradicci\'on con $85 \le m$. An\'alogamente, si fuese $\mathrm{gp}(h_{17,5101}, m)_2 = 0$, se obtendr\'ia $m = 0$, contradicci\'on.
+\end{enumerate}
+Por lo tanto, para todo $m \in \mathbb{N}$ con $85 \le m < 170$, ambas coordenadas de $\mathrm{gp}(h_{17,5101}, m)$ son estrictamente no nulas en $\mathbb{Z}/5101\mathbb{Z}$.
+
+\section{Paso 3: Reducci\'on algebraica exacta en $\mathbb{F}_{5101}$ (Motor 3)}
+
+Sean $u, v, U, V \in \mathbb{Z}/5101\mathbb{Z}$ con $U \ne 0$ y $V \ne 0$, y definamos $D = vU + uV$ y $D' = vU - uV$. Como $5101$ es primo, $\mathbb{Z}/5101\mathbb{Z}$ es un cuerpo (en particular, un dominio de integridad) y $(2 : \mathbb{Z}/5101\mathbb{Z}) \ne 0$.
+
+\paragraph{Direcci\'on directa ($\Rightarrow$).}
+\begin{itemize}
+  \item Si $D = D'$, entonces $D - D' = 0$. Ahora bien,
+  \[
+    D - D' = (vU + uV) - (vU - uV) = 2(uV).
+  \]
+  Luego $2(uV) = 0$ en $\mathbb{F}_{5101}$. Como $2 \ne 0$, la integridad del cuerpo fuerza $uV = 0$; y como $V \ne 0$, resulta $u = 0$.
+  \item Si $D + D' = 0$, observamos que
+  \[
+    D + D' = (vU + uV) + (vU - uV) = 2(vU).
+  \]
+  De $2(vU) = 0$ con $2 \ne 0$ y $U \ne 0$ se deduce an\'alogamente $v = 0$.
+\end{itemize}
+
+\paragraph{Direcci\'on rec\'iproca ($\Leftarrow$).}
+Si $u = 0$, entonces $D = vU = D'$. Si $v = 0$, entonces $D = uV$ y $D' = -uV$, de donde $D + D' = 0$. Esto completa la equivalencia de \path{reduccion_algebraica_D_Dp_5101}.
+
+\section{Paso 4: Cierre de las $425$ parejas $(k, m)$ y evidencia en SymPy (Motor 4)}
+
+Las cinco clases alcanzables de $d = 4080t + 2$ m\'odulo el per\'iodo $1275$ de $h_{661,5101}$ (al ser $\gcd(4080, 1275) = 255$ y $1275 / 255 = 5$) son $d = 255k + 2$ para $k \in \{0, 1, 2, 3, 4\}$. La verificaci\'on directa certifica que para cada $k \in \mathrm{Fin}\,5$, $UV = \mathrm{gp}(h_{661,5101}, 255k + 2)$ satisface $U \ne 0$ y $V \ne 0$ en $\mathbb{Z}/5101\mathbb{Z}$:
+\begin{align*}
+  k = 0\;(d = 2) &\mapsto (4240, 3425), & k = 1\;(d = 257) &\mapsto (3238, 4307),\\
+  k = 2\;(d = 512) &\mapsto (3300, 1853), & k = 3\;(d = 767) &\mapsto (2348, 4923),\\
+  k = 4\;(d = 1022) &\mapsto (2177, 795). & &
+\end{align*}
+
+Fijemos cualesquiera $k \in \mathrm{Fin}\,5$ y $m \in \mathbb{N}$ con $85 \le m < 170$. Por el Paso 2 tenemos $u \ne 0$ y $v \ne 0$, donde $(u, v) = \mathrm{gp}(h_{17,5101}, m)$. Por la lista anterior tenemos $U \ne 0$ y $V \ne 0$. Aplicando el Paso 3:
+\begin{itemize}
+  \item Si fuese $D = D'$, entonces $u = 0 \lor v = 0$, contradiciendo $u \ne 0 \land v \ne 0$.
+  \item Si fuese $D + D' = 0$, entonces $u = 0 \lor v = 0$, contradicci\'on igualmente.
+\end{itemize}
+En consecuencia, $D \ne D'$ y $D + D' \ne 0$ para las $5 \times 85 = 425$ parejas $(k, m)$ del bloque.
+
+El script independiente \path{PRUEBAS/verificar_teorema_396_sympy.py} confirm\'o en aritm\'etica exacta todos los c\'alculos anteriores, incluyendo el orden exacto $\mathrm{ord}(h_{17,5101}) = 425$, la norma unitaria $1$ en los $85$ exponentes $85 \le m \le 169$ y la no anulaci\'on directa de $D - D'$ y $D + D'$ en las $425$ parejas (\texttt{TEOREMA\_396\_SYMPY\_OK}).
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lake \path{Teorema396UV5101Bloque1} compila en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}) con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{itemize}
+  \item Archivo \path{Teorema396UV5101Bloque1.lean}: extracto puro del Teorema \#396 (\path{MILO.CierreAmpliado_4080_661.Bloque4.uv5101_1}), con axiomas [\path{propext}, \path{Quot.sound}].
+  \item Archivo \path{Teorema396UV5101Bloque1Verificado.lean}: implementaci\'on completa de los Pasos 1--4 y del Teorema Maestro (\path{MILO.Teorema396.teorema_396_maestro}), cuyas seis declaraciones auditadas con \texttt{\#print axioms} dependen \'unicamente de axiomas est\'andar:
+\end{itemize}
+
+\begin{enumerate}
+  \item \path{uv5101_1}: [\path{propext}, \path{Quot.sound}].
+  \item \path{norma_unitaria_y_orden_425_h17_5101}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{no_anulacion_coordenadas_bloque_85_169}: [\path{propext}, \path{Quot.sound}].
+  \item \path{reduccion_algebraica_D_Dp_5101}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{cierre_425_parejas_bloque_uv5101_1}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{teorema_396_maestro}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+\end{enumerate}
+
+\paragraph{Cierre de alcance.}
+Queda demostrada y formalmente certificada en Lean 4.36.0 + Mathlib la totalidad del Teorema \#396 de MILO (\path{uv5101_1}) y el cierre de sus $425$ parejas asociadas en $\mathbb{Z}/5101\mathbb{Z}$. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen fuera del alcance de este teorema individual.
+
+\end{document}

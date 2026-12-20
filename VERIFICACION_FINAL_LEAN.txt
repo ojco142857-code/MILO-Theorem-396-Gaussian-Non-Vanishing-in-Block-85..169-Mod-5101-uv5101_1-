@@ -1,0 +1,62 @@
+========================================================================
+ACTA DE VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB
+Teorema #396 de MILO — uv5101_1 (Codigo #3, Bloque 4 en ZMod 5101)
+========================================================================
+
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-19 19:24:18
+Indice Maestro de MILO: #396 (Seccion Codigo #3)
+Fuente original: FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean (linea 53)
+Paquete Lake: Teorema396UV5101Bloque1
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+1. PARAMETROS DE COMPILACION SERIAL
+-----------------------------------
+- LEAN_NUM_THREADS = 1
+- Bandera de compilacion: lake env lean -j 1
+- Procesos lean remanentes al finalizar: LEAN_ACTIVOS: 0
+- Archivo 1 (extracto puro): Teorema396UV5101Bloque1.lean -> EXIT_CODE_1 = 0
+- Archivo 2 (verificado con motores): Teorema396UV5101Bloque1Verificado.lean -> EXIT_CODE_2 = 0
+- Errores: 0
+- Advertencias: 0
+- Ocurrencias de sorry: 0
+- Ocurrencias de sorryAx: 0
+- Ocurrencias de native_decide: 0
+
+2. AUDITORIA DE AXIOMAS (#print axioms)
+---------------------------------------
+Archivo 1 (Teorema396UV5101Bloque1.lean):
+- MILO.CierreAmpliado_4080_661.Bloque4.uv5101_1
+  axioms: [propext, Quot.sound]
+
+Archivo 2 (Teorema396UV5101Bloque1Verificado.lean):
+- MILO.Teorema396.uv5101_1
+  axioms: [propext, Quot.sound]
+- MILO.Teorema396.norma_unitaria_y_orden_425_h17_5101
+  axioms: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema396.no_anulacion_coordenadas_bloque_85_169
+  axioms: [propext, Quot.sound]
+- MILO.Teorema396.reduccion_algebraica_D_Dp_5101
+  axioms: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema396.cierre_425_parejas_bloque_uv5101_1
+  axioms: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema396.teorema_396_maestro
+  axioms: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION ARITMETICA INDEPENDIENTE EN SYMPY
+-------------------------------------------------
+- Script: PRUEBAS/verificar_teorema_396_sympy.py
+- Primo 5101 = 50^2 + 51^2, norma unitaria 1 para h17_5101 y h661_5101: OK
+- Orden exacto ord(h17_5101) = 425 en GZ 5101: OK
+- Bloque 85 <= m <= 169: 85 exponentes verificados, 0 anulaciones: OK
+- Cierre de las 5 x 85 = 425 parejas (k, m) con D != Dp y D + Dp != 0: OK
+- Estado final: TEOREMA_396_SYMPY_OK
+
+4. DELIMITACION HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente el Teorema #396 (uv5101_1), la invariancia
+de norma unitaria de h17_5101, la reduccion algebraica en ZMod 5101 y el
+cierre de las 425 parejas (k, m) con 85 <= m < 170. No cierra globalmente
+N3 ni resuelve 9/9 para omega(E) >= 4.
+========================================================================

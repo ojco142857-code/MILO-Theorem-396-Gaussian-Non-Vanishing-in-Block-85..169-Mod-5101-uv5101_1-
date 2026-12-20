@@ -1,0 +1,16 @@
+﻿=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-19 19:24:18
+ARCHIVO_1: Teorema396UV5101Bloque1.lean
+'MILO.CierreAmpliado_4080_661.Bloque4.uv5101_1' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_1: 0
+
+ARCHIVO_2: Teorema396UV5101Bloque1Verificado.lean
+'MILO.Teorema396.uv5101_1' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema396.norma_unitaria_y_orden_425_h17_5101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema396.no_anulacion_coordenadas_bloque_85_169' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema396.reduccion_algebraica_D_Dp_5101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema396.cierre_425_parejas_bloque_uv5101_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema396.teorema_396_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
